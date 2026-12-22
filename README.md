@@ -4,6 +4,8 @@ A free collection of wallpapers designed to match the style of **[Paper Launcher
 
 **Browse and download the gallery:** https://sovietmarmotte.github.io/PaperPictures/
 
+**Discussion on Reddit:** [r/PaperLauncher post](https://www.reddit.com/r/PaperLauncher/comments/1yr4btc/converted_some_pok%C3%A9mon_art_to_match_paper/)
+
 ![Pikachu · Red Bridge](thumbs/Pokemon/pikachu-red-bridge.webp)
 
 ## About the images

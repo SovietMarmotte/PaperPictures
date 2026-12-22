@@ -18,6 +18,42 @@ const viewerImg = document.getElementById("viewer-img");
 const viewerTitle = document.getElementById("viewer-title");
 const viewerDl = document.getElementById("viewer-dl");
 
+// Download counter: free public API (abacus.jasoncameron.dev), one key per wallpaper.
+const COUNTER_API = "https://abacus.jasoncameron.dev";
+const COUNTER_NS = "paperpictures-gallery";
+const counts = {};
+
+function countLabel(n) {
+  return n === 1 ? "1 download" : `${n} downloads`;
+}
+
+function showCount(w) {
+  document.querySelectorAll(`[data-count="${w.file}"]`).forEach((el) => {
+    el.textContent = typeof counts[w.file] === "number" ? countLabel(counts[w.file]) : "";
+  });
+}
+
+async function loadCount(w) {
+  try {
+    const r = await fetch(`${COUNTER_API}/get/${COUNTER_NS}/${w.file}`);
+    counts[w.file] = r.ok ? (await r.json()).value : 0;
+  } catch {
+    return; // counter unavailable: hide it
+  }
+  showCount(w);
+}
+
+function hitCount(w) {
+  if (typeof counts[w.file] === "number") counts[w.file] += 1;
+  showCount(w);
+  fetch(`${COUNTER_API}/hit/${COUNTER_NS}/${w.file}`, { keepalive: true })
+    .then((r) => r.json())
+    .then((d) => { if (typeof d.value === "number") { counts[w.file] = d.value; showCount(w); } })
+    .catch(() => {});
+}
+
+let current = null;
+
 const fullPath = (w) => `${w.collection}/${w.file}.jpeg`;
 const thumbPath = (w) => `thumbs/${w.collection}/${w.file}.webp`;
 
@@ -42,21 +78,24 @@ function render(collection) {
 
     const cap = document.createElement("figcaption");
     const text = document.createElement("div");
-    text.innerHTML = `<div class="title"></div><div class="meta">${w.collection} · 2688×1512</div>`;
+    text.innerHTML = `<div class="title"></div><div class="meta">${w.collection} · 2688×1512</div><div class="count" data-count="${w.file}"></div>`;
     text.querySelector(".title").textContent = w.title;
     const dl = document.createElement("a");
     dl.className = "dl";
     dl.href = fullPath(w);
     dl.download = `${w.file}.jpeg`;
     dl.textContent = "Download";
+    dl.addEventListener("click", () => hitCount(w));
     cap.append(text, dl);
 
     fig.append(frame, cap);
     grid.appendChild(fig);
+    showCount(w);
   });
 }
 
 function open(w) {
+  current = w;
   viewerImg.src = fullPath(w);
   viewerImg.alt = w.title;
   viewerTitle.textContent = w.title;
@@ -65,6 +104,7 @@ function open(w) {
   viewer.showModal();
 }
 
+viewerDl.addEventListener("click", () => { if (current) hitCount(current); });
 document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
 viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
 
@@ -84,3 +124,4 @@ collections.forEach((c, i) => {
 });
 
 render("All");
+WALLPAPERS.forEach(loadCount);
