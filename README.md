@@ -1,6 +1,6 @@
 # PaperPictures
 
-A free collection of wallpapers designed to match the style of **[Paper Launcher](https://play.google.com/store/search?q=Paper%20Launcher&c=apps)** on Android: black ink on cream paper, fine line hatching, and a single red sun.
+A free collection of wallpapers designed to match the style of **[Paper Launcher](https://play.google.com/store/apps/details?id=com.paperlauncher)** on Android: black ink on cream paper, fine line hatching, and a single red sun.
 
 **Browse and download the gallery:** https://sovietmarmotte.github.io/PaperPictures/
 
