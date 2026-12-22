@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperPictures — Wallpapers for Paper Launcher</title>
+  <meta name="description" content="Free ink-and-paper style wallpapers made for Paper Launcher. Browse and download in full resolution.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <p class="eyebrow">Wallpaper collection · No. 01</p>
+    <h1>Paper<br>Pictures</h1>
+    <p class="lede">Ink on paper. A red sun. Wallpapers made to match the calm style of
+      <a href="https://play.google.com/store/search?q=Paper%20Launcher&amp;c=apps" target="_blank" rel="noopener">Paper Launcher</a>.</p>
+    <div class="hatch" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <nav class="filters" id="filters" aria-label="Collections"></nav>
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+
+  <dialog id="viewer" aria-label="Wallpaper preview">
+    <figure>
+      <img id="viewer-img" alt="">
+      <figcaption>
+        <span id="viewer-title"></span>
+        <span class="actions">
+          <a id="viewer-dl" class="btn btn-ink" download>Download</a>
+          <button class="btn" id="viewer-close" type="button">Close</button>
+        </span>
+      </figcaption>
+    </figure>
+  </dialog>
+
+  <footer>
+    <div class="rule" aria-hidden="true"></div>
+    <p>Images generated with AI (Gemini Nano Banana 3) · Fan art, not affiliated with Nintendo, Game Freak or The Pokémon Company.</p>
+    <p><a href="https://github.com/SovietMarmotte/PaperPictures">Source on GitHub</a></p>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
