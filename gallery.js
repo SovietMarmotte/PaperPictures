@@ -35,7 +35,7 @@ function showCount(w) {
 
 async function loadCount(w) {
   try {
-    const r = await fetch(`${COUNTER_API}/get/${COUNTER_NS}/${w.file}`);
+    const r = await fetch(`${COUNTER_API}/get/${COUNTER_NS}/${w.file}`, { cache: "no-store" });
     counts[w.file] = r.ok ? (await r.json()).value : 0;
   } catch {
     return; // counter unavailable: hide it
@@ -46,7 +46,7 @@ async function loadCount(w) {
 function hitCount(w) {
   if (typeof counts[w.file] === "number") counts[w.file] += 1;
   showCount(w);
-  fetch(`${COUNTER_API}/hit/${COUNTER_NS}/${w.file}`, { keepalive: true })
+  fetch(`${COUNTER_API}/hit/${COUNTER_NS}/${w.file}`, { keepalive: true, cache: "no-store" })
     .then((r) => r.json())
     .then((d) => { if (typeof d.value === "number") { counts[w.file] = d.value; showCount(w); } })
     .catch(() => {});
