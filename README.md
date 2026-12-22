@@ -17,7 +17,7 @@ Every image in this repository is a wallpaper adapted to the Paper Launcher look
 
 | Collection | Count | Folder |
 |---|---|---|
-| Pokémon | 7 | [`Pokemon/`](Pokemon/) |
+| Pokémon | 9 | [`Pokemon/`](Pokemon/) |
 
 ## Download
 

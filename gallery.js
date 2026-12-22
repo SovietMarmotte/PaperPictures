@@ -7,6 +7,8 @@ const WALLPAPERS = [
   { collection: "Pokemon", file: "bulbasaur-flower-field", title: "Bulbasaur · Flower Field" },
   { collection: "Pokemon", file: "psyduck-forest-river", title: "Psyduck · Forest River" },
   { collection: "Pokemon", file: "pikachu-running", title: "Pikachu · Running" },
+  { collection: "Pokemon", file: "charizard-sleeping-hill", title: "Charizard · Sleeping Hill" },
+  { collection: "Pokemon", file: "rayquaza-koinobori-village", title: "Rayquaza · Koinobori Village" },
 ];
 
 const grid = document.getElementById("grid");
