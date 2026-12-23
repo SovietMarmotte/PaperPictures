@@ -1,4 +1,5 @@
 // Add new wallpapers here. Full image: <collection>/<file>.jpeg, thumbnail: thumbs/<collection>/<file>.webp
+// Optional size: resolution label, defaults to 2688×1512.
 const WALLPAPERS = [
   { collection: "Pokemon", file: "pikachu-red-bridge", title: "Pikachu · Red Bridge" },
   { collection: "Pokemon", file: "umbreon-hot-spring", title: "Umbreon · Hot Spring" },
@@ -9,6 +10,13 @@ const WALLPAPERS = [
   { collection: "Pokemon", file: "pikachu-running", title: "Pikachu · Running" },
   { collection: "Pokemon", file: "charizard-sleeping-hill", title: "Charizard · Sleeping Hill" },
   { collection: "Pokemon", file: "rayquaza-koinobori-village", title: "Rayquaza · Koinobori Village" },
+  { collection: "Pokemon", file: "charizard-volcanoes", title: "Charizard · Volcanoes" },
+  { collection: "Pokemon", file: "eevee-lakeside-bench", title: "Eevee · Lakeside Bench" },
+  { collection: "Pokemon", file: "lugia-sea-stacks", title: "Lugia · Sea Stacks" },
+  { collection: "DC", file: "batman-rooftop", title: "Batman · Rooftop" },
+  { collection: "DC", file: "superman-city-skyline", title: "Superman · City Skyline" },
+  { collection: "DC", file: "superman-shattered-glass", title: "Superman · Shattered Glass" },
+  { collection: "DC", file: "joker-red-sun", title: "Joker · Red Sun", size: "2560×1600" },
 ];
 
 const grid = document.getElementById("grid");
@@ -78,7 +86,7 @@ function render(collection) {
 
     const cap = document.createElement("figcaption");
     const text = document.createElement("div");
-    text.innerHTML = `<div class="title"></div><div class="meta">${w.collection} · 2688×1512</div><div class="count" data-count="${w.file}"></div>`;
+    text.innerHTML = `<div class="title"></div><div class="meta">${w.collection} · ${w.size || "2688×1512"}</div><div class="count" data-count="${w.file}"></div>`;
     text.querySelector(".title").textContent = w.title;
     const dl = document.createElement("a");
     dl.className = "dl";
