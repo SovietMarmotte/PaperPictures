@@ -8,21 +8,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="hero">
     <div class="sun" aria-hidden="true"></div>
     <p class="eyebrow">Wallpaper collection · No. 01</p>
     <h1>Paper<br>Pictures</h1>
-    <p class="lede">Ink on paper. A red sun. Wallpapers made to match the calm style of
+    <p class="lede">Ink on paper. A red sun, or one of five other accent colors. Wallpapers made to match the calm style of
       <a href="https://play.google.com/store/apps/details?id=com.paperlauncher" target="_blank" rel="noopener">Paper Launcher</a>.</p>
     <p class="lede-links"><a href="https://www.reddit.com/r/PaperLauncher/comments/1yr4btc/converted_some_pok%C3%A9mon_art_to_match_paper/" target="_blank" rel="noopener">Discuss on r/PaperLauncher</a></p>
     <div class="hatch" aria-hidden="true"></div>
   </header>
 
   <main>
-    <nav class="filters" id="filters" aria-label="Collections"></nav>
+    <div class="toolbar">
+      <nav class="filters" id="filters" aria-label="Collections"></nav>
+      <nav class="swatches" id="swatches" aria-label="Accent color"></nav>
+    </div>
     <section class="grid" id="grid" aria-live="polite"></section>
   </main>
 
@@ -45,6 +48,6 @@
     <p><a href="https://github.com/SovietMarmotte/PaperPictures">Source on GitHub</a> · <a href="https://www.reddit.com/r/PaperLauncher/comments/1yr4btc/converted_some_pok%C3%A9mon_art_to_match_paper/" target="_blank" rel="noopener">Reddit post</a></p>
   </footer>
 
-  <script src="gallery.js"></script>
+  <script src="gallery.js?v=3"></script>
 </body>
 </html>

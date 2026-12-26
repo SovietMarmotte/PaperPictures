@@ -1,0 +1,90 @@
+{
+  "DC/batman-rooftop": {},
+  "DC/flash-city-run": {
+    "only": [
+      {"ellipse": [1572, 376, 235, 235]}
+    ],
+    "keep": [
+      {"poly": [[910, 620], [1034, 480], [1075, 445], [1199, 445], [1261, 500], [1380, 505], [1440, 495], [1530, 510], [1595, 600], [1613, 786], [1758, 993], [1830, 1117], [1820, 1210], [1572, 1293], [1489, 1437], [1355, 1437], [1251, 1282], [1189, 1158], [1158, 910], [972, 879], [900, 869]]}
+    ]
+  },
+  "DC/joker-red-sun": {
+    "only": [
+      {"seed": [2032, 492]}
+    ]
+  },
+  "DC/superman-city-skyline": {
+    "only": [
+      {"seed": [2058, 269]}
+    ]
+  },
+  "DC/superman-shattered-glass": {
+    "variants": false
+  },
+  "Pokemon/bulbasaur-flower-field": {},
+  "Pokemon/charizard-sleeping-hill": {
+    "only": [
+      {"seed": [1344, 329]}
+    ]
+  },
+  "Pokemon/charizard-volcanoes": {
+    "only": [
+      {"seed": [1344, 234]}
+    ]
+  },
+  "Pokemon/clefairy-lamp-bench": {
+    "keep": [
+      {"ellipse": [1279, 855, 34, 22]},
+      {"ellipse": [1409, 855, 34, 22]}
+    ]
+  },
+  "Pokemon/eevee-lakeside-bench": {},
+  "Pokemon/lapras-cloudy-sea": {
+    "keep": [
+      {"rect": [1050, 355, 1195, 450]}
+    ]
+  },
+  "Pokemon/lapras-mountain-lake": {},
+  "Pokemon/lapras-red-sun": {},
+  "Pokemon/lugia-sea-stacks": {},
+  "Pokemon/pikachu-red-bridge": {
+    "only": [
+      {"seed": [1555, 232]}
+    ]
+  },
+  "Pokemon/pikachu-rice-fields": {
+    "only": [
+      {"seed": [1048, 238]}
+    ]
+  },
+  "Pokemon/pikachu-running": {
+    "only": [
+      {"seed": [1597, 248]}
+    ]
+  },
+  "Pokemon/psyduck-forest-river": {},
+  "Pokemon/rayquaza-koinobori-village": {},
+  "Pokemon/snorlax-autumn-leaves": {
+    "only": [
+      {"seed": [1554, 310]}
+    ],
+    "keep": [
+      {"poly": [[1767, 285], [1900, 240], [1900, 400], [1767, 335]]}
+    ]
+  },
+  "Pokemon/umbreon-hot-spring": {
+    "keep": [
+      {"ellipse": [1299, 945, 45, 45]}
+    ]
+  },
+  "Pokemon/umbreon-lake-reflection": {
+    "keep": [
+      {"ellipse": [1235, 1017, 40, 40]}
+    ]
+  },
+  "Pokemon/umbreon-red-aurora": {
+    "keep": [
+      {"ellipse": [1530, 887, 50, 50]}
+    ]
+  }
+}

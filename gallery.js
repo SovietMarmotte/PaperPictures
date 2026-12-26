@@ -1,5 +1,8 @@
 // Add new wallpapers here. Full image: <collection>/<file>.jpeg, thumbnail: thumbs/<collection>/<file>.webp
-// Optional size: resolution label, defaults to 2688×1512.
+// Color variants (made by tools/recolor.py): <collection>/colors/<file>-<color>.jpeg
+// and thumbs/<collection>/<file>-<color>.webp.
+// Optional fields: size (resolution label, defaults to 2688×1512),
+// variants: false (no color variants, the red original is shown for every color).
 const WALLPAPERS = [
   { collection: "Pokemon", file: "pikachu-red-bridge", title: "Pikachu · Red Bridge" },
   { collection: "Pokemon", file: "umbreon-hot-spring", title: "Umbreon · Hot Spring" },
@@ -13,14 +16,33 @@ const WALLPAPERS = [
   { collection: "Pokemon", file: "charizard-volcanoes", title: "Charizard · Volcanoes" },
   { collection: "Pokemon", file: "eevee-lakeside-bench", title: "Eevee · Lakeside Bench" },
   { collection: "Pokemon", file: "lugia-sea-stacks", title: "Lugia · Sea Stacks" },
+  { collection: "Pokemon", file: "clefairy-lamp-bench", title: "Clefairy · Lamp Bench" },
+  { collection: "Pokemon", file: "umbreon-red-aurora", title: "Umbreon · Red Aurora" },
+  { collection: "Pokemon", file: "umbreon-lake-reflection", title: "Umbreon · Lake Reflection" },
+  { collection: "Pokemon", file: "lapras-cloudy-sea", title: "Lapras · Cloudy Sea" },
+  { collection: "Pokemon", file: "lapras-mountain-lake", title: "Lapras · Mountain Lake" },
+  { collection: "Pokemon", file: "lapras-red-sun", title: "Lapras · Red Sun" },
   { collection: "DC", file: "batman-rooftop", title: "Batman · Rooftop" },
+  { collection: "DC", file: "flash-city-run", title: "Flash · City Run" },
   { collection: "DC", file: "superman-city-skyline", title: "Superman · City Skyline" },
-  { collection: "DC", file: "superman-shattered-glass", title: "Superman · Shattered Glass" },
+  { collection: "DC", file: "superman-shattered-glass", title: "Superman · Shattered Glass", variants: false },
   { collection: "DC", file: "joker-red-sun", title: "Joker · Red Sun", size: "2560×1600" },
+];
+
+// Accent colors, sampled from the Paper Launcher color picker. Red is the original image.
+// Must match COLORS in tools/recolor.py.
+const COLORS = [
+  { name: "red", hex: "#D23029" },
+  { name: "teal", hex: "#1E797B" },
+  { name: "yellow", hex: "#D5991E" },
+  { name: "blue", hex: "#2E5DA8" },
+  { name: "green", hex: "#4E7D3B" },
+  { name: "purple", hex: "#8A3F7A" },
 ];
 
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
+const swatches = document.getElementById("swatches");
 const viewer = document.getElementById("viewer");
 const viewerImg = document.getElementById("viewer-img");
 const viewerTitle = document.getElementById("viewer-title");
@@ -35,39 +57,49 @@ function countLabel(n) {
   return n === 1 ? "1 download" : `${n} downloads`;
 }
 
-function showCount(w) {
-  document.querySelectorAll(`[data-count="${w.file}"]`).forEach((el) => {
-    el.textContent = typeof counts[w.file] === "number" ? countLabel(counts[w.file]) : "";
+let color = "red";
+let current = null;
+
+// The file shown for the selected color: the original for red, or when the wallpaper has no variants.
+const slug = (w) => (color === "red" || w.variants === false ? w.file : `${w.file}-${color}`);
+const fullPath = (w) =>
+  slug(w) === w.file ? `${w.collection}/${w.file}.jpeg` : `${w.collection}/colors/${slug(w)}.jpeg`;
+const thumbPath = (w) => `thumbs/${w.collection}/${slug(w)}.webp`;
+
+// One counter per file: red keeps the original key, so its earlier counts stay.
+function showCount(key) {
+  document.querySelectorAll(`[data-count="${key}"]`).forEach((el) => {
+    el.textContent = typeof counts[key] === "number" ? countLabel(counts[key]) : "";
   });
 }
 
-async function loadCount(w) {
+async function loadCount(key) {
+  if (key in counts) return showCount(key);
+  counts[key] = null;
   try {
-    const r = await fetch(`${COUNTER_API}/get/${COUNTER_NS}/${w.file}`, { cache: "no-store" });
-    counts[w.file] = r.ok ? (await r.json()).value : 0;
+    const r = await fetch(`${COUNTER_API}/get/${COUNTER_NS}/${key}`, { cache: "no-store" });
+    counts[key] = r.ok ? (await r.json()).value : 0;
   } catch {
     return; // counter unavailable: hide it
   }
-  showCount(w);
+  showCount(key);
 }
 
-function hitCount(w) {
-  if (typeof counts[w.file] === "number") counts[w.file] += 1;
-  showCount(w);
-  fetch(`${COUNTER_API}/hit/${COUNTER_NS}/${w.file}`, { keepalive: true, cache: "no-store" })
+function hitCount(key) {
+  if (typeof counts[key] === "number") counts[key] += 1;
+  showCount(key);
+  fetch(`${COUNTER_API}/hit/${COUNTER_NS}/${key}`, { keepalive: true, cache: "no-store" })
     .then((r) => r.json())
-    .then((d) => { if (typeof d.value === "number") { counts[w.file] = d.value; showCount(w); } })
+    .then((d) => { if (typeof d.value === "number") { counts[key] = d.value; showCount(key); } })
     .catch(() => {});
 }
 
-let current = null;
+let collection = "All";
 
-const fullPath = (w) => `${w.collection}/${w.file}.jpeg`;
-const thumbPath = (w) => `thumbs/${w.collection}/${w.file}.webp`;
-
-function render(collection) {
+function render() {
   grid.innerHTML = "";
   WALLPAPERS.filter((w) => collection === "All" || w.collection === collection).forEach((w) => {
+    const key = slug(w);
     const fig = document.createElement("figure");
     fig.className = "card";
 
@@ -86,19 +118,19 @@ function render(collection) {
 
     const cap = document.createElement("figcaption");
     const text = document.createElement("div");
-    text.innerHTML = `<div class="title"></div><div class="meta">${w.collection} · ${w.size || "2688×1512"}</div><div class="count" data-count="${w.file}"></div>`;
+    text.innerHTML = `<div class="title"></div><div class="meta">${w.collection} · ${w.size || "2688×1512"}</div><div class="count" data-count="${key}"></div>`;
     text.querySelector(".title").textContent = w.title;
     const dl = document.createElement("a");
     dl.className = "dl";
     dl.href = fullPath(w);
-    dl.download = `${w.file}.jpeg`;
+    dl.download = `${key}.jpeg`;
     dl.textContent = "Download";
-    dl.addEventListener("click", () => hitCount(w));
+    dl.addEventListener("click", () => hitCount(key));
     cap.append(text, dl);
 
     fig.append(frame, cap);
     grid.appendChild(fig);
-    showCount(w);
+    loadCount(key);
   });
 }
 
@@ -108,11 +140,11 @@ function open(w) {
   viewerImg.alt = w.title;
   viewerTitle.textContent = w.title;
   viewerDl.href = fullPath(w);
-  viewerDl.download = `${w.file}.jpeg`;
+  viewerDl.download = `${slug(w)}.jpeg`;
   viewer.showModal();
 }
 
-viewerDl.addEventListener("click", () => { if (current) hitCount(current); });
+viewerDl.addEventListener("click", () => { if (current) hitCount(slug(current)); });
 document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
 viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
 
@@ -126,10 +158,34 @@ collections.forEach((c, i) => {
   b.addEventListener("click", () => {
     filters.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", "false"));
     b.setAttribute("aria-pressed", "true");
-    render(c);
+    collection = c;
+    render();
   });
   filters.appendChild(b);
 });
 
-render("All");
-WALLPAPERS.forEach(loadCount);
+// Color swatches. The choice is kept in the URL hash (#teal) so a link can be shared.
+function setColor(name) {
+  color = COLORS.some((c) => c.name === name) ? name : "red";
+  document.documentElement.style.setProperty("--sun", COLORS.find((c) => c.name === color).hex);
+  swatches.querySelectorAll(".swatch").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.color === color)));
+}
+
+COLORS.forEach((c) => {
+  const b = document.createElement("button");
+  b.className = "swatch";
+  b.type = "button";
+  b.dataset.color = c.name;
+  b.style.background = c.hex;
+  b.title = c.name[0].toUpperCase() + c.name.slice(1);
+  b.setAttribute("aria-label", `${b.title} accent`);
+  b.addEventListener("click", () => {
+    setColor(c.name);
+    history.replaceState(null, "", c.name === "red" ? location.pathname + location.search : `#${c.name}`);
+    render();
+  });
+  swatches.appendChild(b);
+});
+
+setColor(location.hash.slice(1));
+render();
